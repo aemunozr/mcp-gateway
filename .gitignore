@@ -1,0 +1,10 @@
+# Logs de sesión y scripts de apoyo locales (rutas, hosts e IP del equipo)
+salida/
+scripts/
+
+# Configuración y secretos de cada usuario
+.kiro/settings/mcp.json
+.env
+secrets/
+.venv/
+node_modules/

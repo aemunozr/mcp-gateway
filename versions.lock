@@ -1,0 +1,35 @@
+# versions.lock - versiones de referencia para la VM del gateway MCP
+# Origen: servidor Docker de referencia (lectura del 2026-11-27) y equipo local de SOC.
+# Las lineas marcadas PENDIENTE aun no se han leido de la fuente.
+
+[imagenes_docker]   # se descargan por digest y se etiquetan con el nombre original
+remnux/remnux-distro:noble          = sha256:880089abf02feb5240607545ab601e2d97d7b1c213d6341aa2e7ce356f65c8c2
+radare/radare2:latest               = sha256:a483a3ae478c529449201b7f8d5f4c69c82beff191a47d493d58ef291ed224c4
+ghcr.io/clearbluejar/pyghidra-mcp:latest = sha256:f433dd622b4b1c9637476a6ad4bde310ae63b661838c50eaf7d62a8402e73fa9
+apurvsg/robin:latest                = sha256:579aae11b9100078ecd0d700f4057117e3ded6f37a37d7dfdf773bfcceded5c0
+
+[npm_global]
+@remnux/mcp-server                  = 0.1.84
+supergateway                        = 4.2.1
+node                                = 22.23.4    # host de referencia (22.23.3 dentro del contenedor remnux)
+npm                                 = 12.2.1
+darknet-mcp-server                  = 0.1.1      # leido del cache de npx en el host de referencia
+
+[herramientas]
+radare2                             = 6.2.4      # ambas imagenes (compilaciones distintas)
+docker_host_referencia              = 29.9.2
+docker_mcp_gateway                  = v0.44.3    # fijado por el instalador oficial
+
+[equipo_local_soc]
+falcon-mcp                          = 0.20.2
+palo-mcp_commit                     = 27ce953    # apius-tech/Palo-MCP
+cisco_secure_access_commit          = cd67003    # CiscoDevNet/secure-access-mcp-community, mcp 2.3.0
+cisco-email-mcp                     = 0.1.0      # github.com/aemunozr/ces-mcp commit c598a2d (publico); mcp 1.30.0, httpx 0.29.0, pydantic 2.14.4, python-dotenv 1.2.4
+robin                               = 1.30.0
+gti                                 = alojado por Google (sin version local)
+
+[pendiente]
+x64dbg_automate[mcp]                = 0.9.2      # paquete PyPI x64dbg-automate; ultima version hoy, confirmar contra la referencia
+psutil                              = 6.1.1      # lo exige x64dbg_automate (psutil<7); el wrapper ya lo fija
+robin_arranque_mcp                  = docker run -i --rm -v robin-investigations:/app/investigations apurvsg/robin mcp   # stdio; segun README de Robin; 8501 es la UI web, no el MCP
+x64dbg_automate_version_real        = PENDIENTE  # existe /usr/local/bin/x64dbg-automate-mcp en host y en contenedor remnux
